@@ -25,17 +25,16 @@ class $modify(MyEditorUI, EditorUI) {
 		CCScene::get()->addChild(importPopup);
 	}
 
-	void createMoveMenu() {
-		// Calling the original function
-		EditorUI::createMoveMenu();
+	// had to rebuild this because the ui changed so much (and im lazy)
+	// and the old code was... curious
+	bool init(LevelEditorLayer* editorLayer) {
+		if (!EditorUI::init(editorLayer)) return false;
+			auto btn = this->getSpriteButton("geometrize2gd.png"_spr, menu_selector(MyEditorUI::onImgToGD), nullptr, 0.5f);
+			auto menu = this->getChildByIDRecursive("undo-menu");
 
-		// Creating custom button and adding it to button array
-		auto* btn = this->getSpriteButton("geometrize2gd.png"_spr, menu_selector(MyEditorUI::onImgToGD), nullptr, 0.9f);
-		m_editButtonBar->m_buttonArray->addObject(btn);
+			menu->addChild(btn);
+			menu->updateLayout();
 
-		// Checking settings and updating buttons
-		auto rows = GameManager::sharedState()->getIntGameVariable("0049");
-		auto columns = GameManager::sharedState()->getIntGameVariable("0050");
-		m_editButtonBar->reloadItems(rows, columns);
-	}
+		return true;
+	}	
 };
