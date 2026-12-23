@@ -14,10 +14,8 @@
 	"links": {"source": "https://github.com/lawr0ne/Geometrize2GD"},
 	"tags": ["editor", "utility", "offline"],
 	"resources": {
-		"spritesheets": {
-			"GeometrizeToGDButton": [
-				"resources/spritesheets/geometrize2gd.png"
-			]
-		}
+		"sprites": [
+			"resources/*.png"
+		]
 	}
 }
